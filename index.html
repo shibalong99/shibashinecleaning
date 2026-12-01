@@ -405,54 +405,54 @@
   </footer>
 <script>
 
-// Feedback Form
-document.getElementById('feedbackForm').addEventListener('submit', function(e) {
-  e.preventDefault();
+  // Feedback Form
+  document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+    e.preventDefault();
 
-  document.getElementById('feedbackStatus').style.display = 'block';
+    document.getElementById('feedbackStatus').style.display = 'block';
 
-  this.reset();
-});
+    this.reset();
+    });
 
-// Booking Form
-const form = document.getElementById("bookingForm");
-const status = document.getElementById("bookingStatus");
+  // Booking Form
+  const form = document.getElementById("bookingForm");
+  const status = document.getElementById("bookingStatus");
 
-form.addEventListener("submit", async function(e) {
+  form.addEventListener("submit", async function(e) {
 
-  e.preventDefault();
+    e.preventDefault();
 
-  const formData = new FormData(form);
+    const formData = new FormData(form);
 
-  try {
+    try {
 
-    await fetch(
-      "https://script.google.com/macros/s/AKfycbyGdi5hIAeKOwlYvclJ4yIaIo2N43cxHrYncapuyQwqaAGH6ep47bi96iA6l9AZAA7s/exec",
-      {
-        method: "POST",
-        body: formData,
-        mode: "no-cors"
-      }
-    );
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbyGdi5hIAeKOwlYvclJ4yIaIo2N43cxHrYncapuyQwqaAGH6ep47bi96iA6l9AZAA7s/exec",
+        {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        }
+      );
 
-    status.style.display = "block";
-    status.innerHTML =
-      "✅ Thank you! Your booking request has been sent successfully.";
+      status.style.display = "block";
+      status.innerHTML =
+        "✅ Thank you! Your booking request has been sent successfully.";
 
-    form.reset();
+      form.reset();
 
-  } catch (error) {
+    } catch (error) {
 
-    status.style.display = "block";
-    status.style.backgroundColor = "#FEE2E2";
-    status.style.color = "#991B1B";
-    status.innerHTML =
-      "❌ Unable to send your booking request.";
+      status.style.display = "block";
+      status.style.backgroundColor = "#FEE2E2";
+      status.style.color = "#991B1B";
+      status.innerHTML =
+        "❌ Unable to send your booking request.";
 
-    console.error(error);
-  }
+      console.error(error);
+    }
 
-});
+  });
 
 </script>
                 
