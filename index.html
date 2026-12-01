@@ -406,26 +406,7 @@
 
   <!-- Interactive Form Handler (Mailto + Instant Confirmation) -->
   <script>
-    document.getElementById('bookingForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const phone = document.getElementById('phone').value;
-      const email = document.getElementById('email').value;
-      const service = document.getElementById('service').value;
-      const frequency = document.getElementById('frequency').value;
-      const date = document.getElementById('date').value || 'Flexible';
-      const details = document.getElementById('details').value;
-
-      const subject = encodeURIComponent(`New Booking Inquiry: ${service} - ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nPhone/WhatsApp: ${phone}\nEmail: ${email}\nService: ${service}\nFrequency: ${frequency}\nPreferred Start: ${date}\n\nDetails:\n${details}`
-      );
-
-      document.getElementById('bookingStatus').style.display = 'block';
-      window.location.href = `mailto:shibalong99@gmail.com?subject=${subject}&body=${body}`;
-    });
-
-    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      document.getElementById('feedbackForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const fbName = document.getElementById('fbName').value;
       const fbService = document.getElementById('fbService').value;
