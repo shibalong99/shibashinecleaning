@@ -406,13 +406,52 @@
 <script>
 
   // Feedback Form
-  document.getElementById('feedbackForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+    const feedbackForm =
+    document.getElementById("feedbackForm");
 
-    document.getElementById('feedbackStatus').style.display = 'block';
+    const feedbackStatus =
+    document.getElementById("feedbackStatus");
 
-    this.reset();
-    });
+    feedbackForm.addEventListener(
+    "submit",
+    async function(e) {
+
+      e.preventDefault();
+
+      const feedbackData =
+        new FormData(feedbackForm);
+
+      try {
+
+        await fetch(
+          "https://script.google.com/macros/s/AKfycbyGdi5hIAeKOwlYvclJ4yIaIo2N43cxHrYncapuyQwqaAGH6ep47bi96iA6l9AZAA7s/exec",
+          {
+            method: "POST",
+            body: feedbackData,
+            mode: "no-cors"
+          }
+        );
+
+        feedbackStatus.style.display =
+          "block";
+
+        feedbackStatus.innerHTML =
+          "✅ Thank you for your feedback!";
+
+        feedbackForm.reset();
+
+        } catch(error) {
+
+        feedbackStatus.style.display =
+          "block";
+
+        feedbackStatus.innerHTML =
+          "❌ Unable to send feedback.";
+
+        }
+
+        }
+        );
 
   // Booking Form
   const form = document.getElementById("bookingForm");
