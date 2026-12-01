@@ -226,8 +226,7 @@
           <h3>Request a Booking or A Quote</h3>
           <p>Tell us a bit about your space and preferred cleaning schedule.</p>
 
-          <form action="https://script.google.com/macros/s/AKfycbycmcYvhUZGdInawYvZxgssFYmVDxpmd3J8dUdyCCYQ3C81ahKtmRuObcNvBdIbdiyWKw/exec"
-  method="POST">
+         <form id="bookingForm">
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Full Name *</label>
@@ -443,8 +442,7 @@
       this.reset();
     });
   </script>
-<script>
-const form = document.getElementById("bookingForm");
+      const form = document.getElementById("bookingForm");
 const status = document.getElementById("bookingStatus");
 
 form.addEventListener("submit", async (e) => {
@@ -453,7 +451,7 @@ form.addEventListener("submit", async (e) => {
   const formData = new FormData(form);
 
   try {
-    const response = await fetch(
+    await fetch(
       "https://script.google.com/macros/s/AKfycbycmcYvhUZGdInawYvZxgssFYmVDxpmd3J8dUdyCCYQ3C81ahKtmRuObcNvBdIbdiyWKw/exec",
       {
         method: "POST",
@@ -461,24 +459,23 @@ form.addEventListener("submit", async (e) => {
       }
     );
 
-    if (response.ok) {
-      status.style.display = "block";
-      status.innerHTML =
-        "✅ Thank you! Your booking request has been sent successfully.";
+    status.style.display = "block";
+    status.innerHTML =
+      "✅ Thank you! Your booking request has been sent successfully.";
 
-      form.reset();
-    } else {
-      throw new Error("Submission failed");
-    }
+    form.reset();
 
   } catch (error) {
+
     status.style.display = "block";
     status.style.backgroundColor = "#FEE2E2";
     status.style.color = "#991B1B";
     status.innerHTML =
-      "❌ Sorry, there was a problem sending your booking request.";
+      "❌ Unable to send your booking request. Please try again.";
+
   }
 });
+</script>
 </script>
 </body>
 </html>
