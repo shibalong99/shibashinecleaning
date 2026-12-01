@@ -403,41 +403,35 @@
       </p>
     </div>
   </footer>
+<script>
 
-  <!-- Interactive Form Handler (Mailto + Instant Confirmation) -->
-  <script>
-      document.getElementById('feedbackForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const fbName = document.getElementById('fbName').value;
-      const fbService = document.getElementById('fbService').value;
-      const rating = document.querySelector('input[name="rating"]:checked').value;
-      const fbComments = document.getElementById('fbComments').value;
+// Feedback Form
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+  e.preventDefault();
 
-      const subject = encodeURIComponent(`Customer Feedback (${rating}/5 Stars) - ${fbName}`);
-      const body = encodeURIComponent(
-        `Client: ${fbName}\nService: ${fbService}\nRating: ${rating} / 5 Stars\n\nReview:\n${fbComments}`
-      );
+  document.getElementById('feedbackStatus').style.display = 'block';
 
-      document.getElementById('feedbackStatus').style.display = 'block';
-      window.location.href = `mailto:shibalong99@gmail.com?subject=${subject}&body=${body}`;
-      this.reset();
-    });
-  </script>
-</script>
-  const form = document.getElementById("bookingForm");
-      const status = document.getElementById("bookingStatus");
+  this.reset();
+});
 
-form.addEventListener("submit", async (e) => {
+// Booking Form
+const form = document.getElementById("bookingForm");
+const status = document.getElementById("bookingStatus");
+
+form.addEventListener("submit", async function(e) {
+
   e.preventDefault();
 
   const formData = new FormData(form);
 
   try {
+
     await fetch(
       "https://script.google.com/macros/s/AKfycbyGdi5hIAeKOwlYvclJ4yIaIo2N43cxHrYncapuyQwqaAGH6ep47bi96iA6l9AZAA7s/exec",
       {
         method: "POST",
-        body: formData
+        body: formData,
+        mode: "no-cors"
       }
     );
 
@@ -453,10 +447,14 @@ form.addEventListener("submit", async (e) => {
     status.style.backgroundColor = "#FEE2E2";
     status.style.color = "#991B1B";
     status.innerHTML =
-      "❌ Unable to send your booking request. Please try again.";
+      "❌ Unable to send your booking request.";
 
+    console.error(error);
   }
+
 });
-</script>                
+
+</script>
+                
 </body>
 </html>
